@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Нейросети с нуля для новичков — Электронная книга (PDF)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0f0c1b; /* Темный фон под стать обложке */
+    color: #e2e8f0;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+  
+  header { text-align: center; padding: 30px 0 10px; }
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #fbbf24, #a78bfa, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .subtitle {
+    font-size: 1.2rem;
+    color: #a78bfa;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  /* Блок с продающими фразами */
+  .selling-points {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 20px 0 30px;
+  }
+  .selling-points span {
+    background: rgba(167, 139, 250, 0.15);
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+  .selling-points span::before {
+    content: "✨ ";
+  }
+
+  .book {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    margin: 40px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+  
+  .cover {
+    width: 280px;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(167, 139, 250, 0.2);
+    background: #1e1b4b; 
+    display: block;
+  }
+  
+  .info { max-width: 450px; }
+  .info p { margin-bottom: 15px; font-size: 1.05rem; color: #cbd5e1; }
+  .info strong { color: #fff; }
+  
+  .features {
+    list-style: none;
+    margin: 20px 0;
+  }
+  .features li {
+    margin-bottom: 10px;
+    padding-left: 24px;
+    position: relative;
+  }
+  .features li::before {
+    content: "✔";
+    color: #34d399;
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+  }
+
+  .price-wrap {
+    margin: 25px 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  .price {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #fff;
+  }
+  .price-note {
+    font-size: 0.9rem;
+    color: #9ca3af;
+  }
+
+  .btn {
+    display: inline-block;
+    background: linear-gradient(90deg, #d97757, #e11d48);
+    color: #fff;
+    padding: 18px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(225, 29, 72, 0.4);
+  }
+  .btn:hover { 
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(225, 29, 72, 0.6);
+  }
+
+  .steps {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 15px;
+    margin: 40px 0;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .steps h2 { font-size: 1.5rem; margin-bottom: 20px; color: #fff; }
+  .steps ol { padding-left: 20px; color: #cbd5e1; }
+  .steps li { margin-bottom: 12px; font-size: 1.05rem; }
+
+  footer {
+    text-align: center;
+    padding: 30px 0 10px;
+    color: #64748b;
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin-top: 50px;
+  }
+  .footer-legal {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: #475569;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Нейросети с нуля</h1>
+    <p class="subtitle">Для новичков</p>
+    
+    <!-- Новые продающие фразы -->
+    <div class="selling-points">
+      <span>Доступ навсегда</span>
+      <span>Вложение в своё будущее</span>
+    </div>
+  </header>
+
+  <div class="book">
+    <!-- ВАЖНО: Сохраните картинку обложки как cover.jpg в папку с сайтом -->
+    <img src="cover.jpg" alt="Обложка книги Нейросети с нуля" class="cover">
+    
+    <div class="info">
+      <p>Научитесь создавать фотографии, писать музыку и использовать ИИ-помощников в повседневной жизни и работе.</p>
+      
+      <ul class="features">
+        <li>Генерация изображений (AI-фото)</li>
+        <li>Создание музыки и аудио</li>
+        <li>Работа с ChatGPT и другими ИИ</li>
+        <li>Бонус: 50 готовых промптов-примеров</li>
+      </ul>
+
+      <div class="price-wrap">
+        <div class="price">990 ₽</div>
+        <div class="price-note">Электронная книга<br>формат PDF</div>
+      </div>
+
+      <button class="btn" id="buyBtn">Купить и скачать</button>
+    </div>
+  </div>
+
+  <div class="steps">
+    <h2>Как получить книгу</h2>
+    <ol>
+      <li>Нажмите кнопку «Купить и скачать».</li>
+      <li>Оплатите картой на защищённой странице.</li>
+      <li>Сразу после оплаты книга автоматически скачается в формате PDF.</li>
+    </ol>
+  </div>
+
+  <footer>
+    © 2026 Зубова Ксения Сергеевна. Все права защищены.<br>
+    По вопросам покупки: malkovaksy@mail.ru
+    <div class="footer-legal">
+      ИНН: 590317829800
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // НАСТРОЙКИ ОПЛАТЫ
+  // Вставьте сюда вашу ссылку на оплату, созданную в ЮKassa (или другой системе)
+  const PAYMENT_LINK = "https://yookassa.ru/PASTE_YOUR_PAYMENT_LINK"; 
+
+  document.getElementById('buyBtn').addEventListener('click', function () {
+    // Переход на страницу оплаты
+    window.location.href = PAYMENT_LINK;
+  });
+</script>
+</body>
+</html>
