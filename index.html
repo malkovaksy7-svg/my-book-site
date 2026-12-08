@@ -111,30 +111,28 @@
     color: #9ca3af;
   }
 
-  /* Стили для поля ввода Email */
-  .email-input-wrap {
-    margin-top: 20px;
-    margin-bottom: 15px;
-  }
-  .email-input-wrap label {
-    display: block;
-    margin-bottom: 5px;
-    font-size: 0.95rem;
-    color: #cbd5e1;
-  }
-  .email-input-wrap input {
-    width: 100%;
-    padding: 12px 15px;
-    border-radius: 8px;
-    border: 1px solid rgba(255,255,255,0.2);
-    background: rgba(255,255,255,0.05);
+  /* Стили для нашей обычной кнопки */
+  .custom-pay-btn {
+    display: inline-block;
+    background: linear-gradient(90deg, #d97757, #e11d48);
     color: #fff;
-    font-size: 1rem;
-    outline: none;
-    transition: border-color 0.3s;
+    padding: 18px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(225, 29, 72, 0.4);
+    font-family: inherit;
+    margin-top: 10px;
   }
-  .email-input-wrap input:focus {
-    border-color: #a78bfa;
+  .custom-pay-btn:hover { 
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(225, 29, 72, 0.6);
   }
 
   .steps {
@@ -198,6 +196,7 @@
   </header>
 
   <div class="book">
+    <!-- Убедитесь, что картинка называется cover.jpg и лежит рядом с index.html -->
     <img src="cover.jpg" alt="Обложка книги Нейросети с нуля" class="cover">
     
     <div class="info">
@@ -215,29 +214,18 @@
         <div class="price-note">Электронная книга<br>формат PDF</div>
       </div>
 
-      <!-- НАЧАЛО ФОРМЫ ОПЛАТЫ И ПОЛЯ EMAIL -->
-      <div class="email-input-wrap">
-          <label for="custEmail">Введите ваш Email, чтобы получить книгу:</label>
-          <input type="email" name="custEmail" id="custEmail" placeholder="example@mail.ru" required>
-      </div>
-
-      <form class="yoomoney-payment-form" action="https://yookassa.ru/integration/simplepay/payment" method="post" accept-charset="utf-8" >
-          <div class="ym-hidden-inputs">
-              <input name="shopSuccessURL" type="hidden" value="https://raw.githubusercontent.com/malkovaksy7-svg/my-book-site/main/Нейросети%20с%20нуля.pdf">
-          </div>
-          
+      <!-- ПРОСТАЯ ФОРМА ОПЛАТЫ С ОДНОЙ КНОПКОЙ -->
+      <form action="https://yookassa.ru/integration/simplepay/payment" method="post" accept-charset="utf-8">
+          <!-- Скрытые данные для ЮKassa -->
+          <input name="shopId" type="hidden" value="1549625">
+          <input name="sum" type="hidden" value="990">
           <input name="customerNumber" type="hidden" value="Нейросети с нуля для новичков">
+          <input name="shopSuccessURL" type="hidden" value="https://raw.githubusercontent.com/malkovaksy7-svg/my-book-site/main/Нейросети%20с%20нуля.pdf">
           
-          <div class="ym-payment-btn-block">
-              <div class="ym-input-icon-rub ym-display-none">
-                  <input name="sum" placeholder="0.00" class="ym-input ym-sum-input ym-required-input" type="number" step="any" value="990">
-              </div>
-              <button data-text="Купить" class="ym-btn-pay ym-result-price"><span class="ym-text-crop">Купить</span> <span class="ym-price-output"> 990,00&nbsp;₽</span></button>
-              <input name="shopId" type="hidden" value="1549625">
-          </div>
-          <script src="https://yookassa.ru/integration/simplepay/js/yookassa_construct_form.js?v=1.38.0"></script>
+          <!-- Наша красивая обычная кнопка -->
+          <button type="submit" class="custom-pay-btn">Купить за 990 ₽</button>
       </form>
-      <!-- КОНЕЦ ФОРМЫ ОПЛАТЫ -->
+      <!-- КОНЕЦ ФОРМЫ -->
 
     </div>
   </div>
@@ -245,10 +233,9 @@
   <div class="steps">
     <h2>Как получить книгу</h2>
     <ol>
-      <li>Нажмите кнопку «Купить».</li>
+      <li>Нажмите кнопку «Купить за 990 ₽».</li>
       <li>Оплатите картой на защищённой странице.</li>
-      <li>Сразу после оплаты книга автоматически скачается в формате PDF.</li>
-      <li>Копия книги также придёт вам на указанный Email.</li>
+      <li>Сразу после оплаты страница сама перекинет вас на скачивание книги в формате PDF.</li>
     </ol>
   </div>
 
