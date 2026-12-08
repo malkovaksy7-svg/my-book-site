@@ -215,14 +215,21 @@
       </div>
 
       <!-- ПРОСТАЯ ФОРМА ОПЛАТЫ С ОДНОЙ КНОПКОЙ -->
-      <form action="https://yookassa.ru/integration/simplepay/payment" method="post" accept-charset="utf-8">
+           <form action="https://yookassa.ru/integration/simplepay/payment" method="post" accept-charset="utf-8">
+          
+          <!-- Поле для Email -->
+          <div style="margin-bottom: 15px; text-align: left;">
+            <label for="custEmail" style="display: block; margin-bottom: 8px; font-size: 0.95rem; color: #cbd5e1;">Ваш Email (для получения книги):</label>
+            <input type="email" name="custEmail" id="custEmail" placeholder="example@mail.ru" required style="width: 100%; padding: 12px 15px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: #fff; font-size: 1rem; outline: none;">
+          </div>
+
           <!-- Скрытые данные для ЮKassa -->
           <input name="shopId" type="hidden" value="1549625">
           <input name="sum" type="hidden" value="990">
           <input name="customerNumber" type="hidden" value="Нейросети с нуля для новичков">
           <input name="shopSuccessURL" type="hidden" value="https://raw.githubusercontent.com/malkovaksy7-svg/my-book-site/main/Нейросети%20с%20нуля.pdf">
           
-          <!-- Наша красивая обычная кнопка -->
+          <!-- Кнопка оплаты -->
           <button type="submit" class="custom-pay-btn">Купить за 990 ₽</button>
       </form>
       <!-- КОНЕЦ ФОРМЫ -->
