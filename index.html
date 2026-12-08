@@ -192,7 +192,30 @@
         <div class="price-note">Электронная книга<br>формат PDF</div>
       </div>
 
-      <button class="btn" id="buyBtn">Купить и скачать</button>
+      <br><link rel="stylesheet" href="https://yookassa.ru/integration/simplepay/css/yookassa_construct_form.css?v=1.38.0">
+<form class="yoomoney-payment-form" action="https://yookassa.ru/integration/simplepay/payment" method="post" accept-charset="utf-8" >
+
+    
+    
+
+    
+
+    <div class="ym-hidden-inputs">
+       <input name="shopSuccessURL" type="hidden" value="https://raw.githubusercontent.com/malkovaksy7-svg/my-book-site/main/Нейросети%20с%20нуля.pdf">
+       
+       
+    </div>
+
+    <input name="customerNumber" type="hidden" value="Нейросети с нуля для новичков">
+    
+    <div class="ym-payment-btn-block">
+        <div class="ym-input-icon-rub ym-display-none">
+            <input name="sum" placeholder="0.00" class="ym-input ym-sum-input ym-required-input" type="number" step="any" value="990">
+        </div>
+        <button data-text="Заплатить" class="ym-btn-pay ym-result-price"><span class="ym-text-crop">Заплатить</span> <span class="ym-price-output"> 990,00&nbsp;₽</span></button><img src="https://yookassa.ru/integration/simplepay/img/iokassa-gray.svg?v=1.38.0" class="ym-logo" width="114" height="27" alt="ЮKassa">
+    </div>
+<input name="shopId" type="hidden" value="1549625"></form>
+<script src="https://yookassa.ru/integration/simplepay/js/yookassa_construct_form.js?v=1.38.0"></script>
     </div>
   </div>
 
